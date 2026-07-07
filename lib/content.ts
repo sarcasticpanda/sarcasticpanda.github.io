@@ -311,6 +311,18 @@ export const experience: Experience[] = [
       },
     ],
   },
+  {
+    company: 'Teachnook',
+    role: 'Web Development Intern',
+    period: 'Jun – Jul 2024',
+    location: 'Remote',
+    points: [
+      {
+        title: 'EduConnect — Peer Mentorship Platform',
+        body: 'Learners had no structured way to discover mentors or schedule peer sessions. Built end-to-end: user profiles, skill listings, rule-based mentor matching, and calendar booking system with real-time search, dynamic filtering, and 5+ integrated frontend modules across auth, discovery, and scheduling flows.',
+      },
+    ],
+  },
 ];
 
 export const skillGroups = [
@@ -383,6 +395,7 @@ export const certGroups: { org: string; tag: string; items: Cert[] }[] = [
       { title: 'Python for Data Science', issuer: 'DataCamp' },
       { title: 'Full Stack Web Development', issuer: 'Edunet × IBM × SRM AP', year: '2025', file: '/certs/fullstack-edunet.jpg' },
       { title: 'PHP Developer Internship', issuer: 'Seqtoo Software', year: '2025', file: '/certs/php-internship-seqtoo.jpg' },
+      { title: 'Web Development Internship', issuer: 'Teachnook', year: '2024', file: '/certs/teachnook-web-development.pdf' },
     ],
   },
 ];
