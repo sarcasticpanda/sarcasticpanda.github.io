@@ -1,0 +1,153 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: #050607;
+    position: relative;
+  }
+
+  body {
+    @apply text-bone font-sans antialiased;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Deep cinematic black with just enough orange/lime ambience for contrast. */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(80% 46% at 22% 16%, rgba(240, 100, 43, 0.17) 0%, rgba(240, 100, 43, 0.055) 34%, transparent 68%),
+      radial-gradient(72% 42% at 82% 34%, rgba(191, 242, 31, 0.10) 0%, rgba(191, 242, 31, 0.03) 34%, transparent 70%),
+      radial-gradient(120% 90% at 50% 0%, rgba(22, 25, 28, 0.86) 0%, rgba(8, 9, 10, 0.96) 48%, #050607 100%);
+  }
+
+  ::selection {
+    background: theme('colors.orange.DEFAULT');
+    color: #151312;
+  }
+
+  /* Thin dark scrollbar to match the palette */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #050607;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #202326;
+    border-radius: 9999px;
+  }
+}
+
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-shell px-5 sm:px-8;
+  }
+
+  /* The signature two-line uppercase display heading:
+     first line white, second line near-invisible outline-grey. */
+  .section-heading {
+    @apply font-display uppercase leading-[0.95] tracking-tight text-display-lg;
+  }
+  .section-heading .line-1 {
+    @apply block text-bone;
+  }
+  .section-heading .line-2 {
+    @apply block text-ghost;
+  }
+
+  .hairline {
+    @apply border-hairline;
+  }
+
+  /* Gentle idle float for accent elements */
+  @keyframes float-soft {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+  .animate-float-soft {
+    animation: float-soft 5s ease-in-out infinite;
+  }
+
+  /* Slow aurora drift for hero background glow */
+  @keyframes aurora-drift {
+    0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.18; }
+    50% { transform: translate3d(4%, 5%, 0) scale(1.12); opacity: 0.34; }
+  }
+  .animate-aurora {
+    animation: aurora-drift 14s cubic-bezier(0.45, 0, 0.2, 1) infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animate-float-soft,
+    .animate-aurora {
+      animation: none;
+    }
+  }
+
+  /* Long-form article typography (blog posts) */
+  .prose {
+    @apply text-[1.0625rem] leading-relaxed text-mute-light;
+  }
+  .prose > * + * {
+    @apply mt-6;
+  }
+  .prose h2 {
+    @apply mt-14 font-display text-2xl font-semibold text-bone sm:text-3xl;
+  }
+  .prose h3 {
+    @apply mt-10 font-display text-xl font-semibold text-bone;
+  }
+  .prose p {
+    @apply text-mute-light;
+  }
+  .prose strong {
+    @apply font-semibold text-bone;
+  }
+  .prose a {
+    @apply text-orange underline decoration-orange/40 underline-offset-2 hover:decoration-orange;
+  }
+  .prose ul {
+    @apply space-y-2 pl-1;
+  }
+  .prose ul li {
+    @apply relative pl-5 text-mute-light;
+  }
+  .prose ul li::before {
+    content: '';
+    @apply absolute left-0 top-[0.6em] h-1.5 w-1.5 rounded-full bg-orange/70;
+  }
+  .prose blockquote {
+    @apply border-l-2 border-orange/50 pl-5 italic text-bone/90;
+  }
+  .prose code {
+    @apply rounded-md bg-ink-700 px-1.5 py-0.5 font-mono text-[0.85em] text-lime;
+  }
+  .prose pre {
+    @apply overflow-x-auto rounded-xl border border-hairline bg-ink-900 p-4 text-sm;
+  }
+  .prose pre code {
+    @apply bg-transparent p-0 text-mute-light;
+  }
+  .prose table {
+    @apply block w-full overflow-x-auto text-left text-sm;
+  }
+  .prose th {
+    @apply border-b border-hairline pb-2 pr-6 font-display font-semibold text-bone;
+  }
+  .prose td {
+    @apply border-b border-hairline py-2 pr-6 align-top text-mute-light;
+  }
+}
