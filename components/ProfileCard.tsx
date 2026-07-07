@@ -47,13 +47,6 @@ export function ProfileCard() {
                 className="relative h-full w-full object-cover object-center [filter:contrast(1.06)_saturate(1.02)]"
               />
               {/* Orange duotone treatment (Sawad signature) */}
-              <span className="pointer-events-none absolute inset-0 bg-gradient-to-br from-orange/18 via-transparent to-lime/5 mix-blend-soft-light" />
-              <img
-                src="/portrait.jpg"
-                alt=""
-                aria-hidden="true"
-                className="pointer-events-none absolute -left-12 top-2 h-48 w-48 rounded-full object-cover opacity-[0.2] blur-sm grayscale mix-blend-screen"
-              />
               <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink-900/48 via-transparent to-transparent" />
             </>
           ) : (
