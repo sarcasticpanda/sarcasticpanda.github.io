@@ -281,14 +281,14 @@ export type Experience = {
 export const experience: Experience[] = [
   {
     company: 'Seqtoo Softwares',
-    role: 'Software Intern (PHP Developer)',
+    role: 'Software Intern',
     period: 'Jul – Dec 2025',
     location: 'Remote',
     points: [
       {
-        title: 'Thajaa — E-Commerce Backend',
-        body: 'Rebuilt an entire grocery-platform backend from scratch: RESTful APIs, order lifecycle & tracking, RBAC, inventory, cart logic, and payment gateway on PHP/MySQL.',
-        metric: '500+ concurrent users in production',
+        title: 'Thajaa — AI Integration / Backend',
+        body: 'Rebuilt an entire grocery-platform backend from scratch: RESTful APIs, order lifecycle & tracking, RBAC, inventory, cart logic, and payment gateway on PHP/MySQL. Integrated an AI-powered customer-support chatbot using Python, FastAPI, and an LLM API: conversational product enquiries, order-status assistance, and automated responses to common customer queries on the live platform.',
+        metric: '500+ concurrent users tested',
       },
       {
         title: 'EduHub — Government School Platform',
